@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, user-scalable=no">
+<meta name="theme-color" content="#f6f4ee">
+<title>AlgoCards — Interview Flashcards</title>
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="stylesheet" href="styles.css">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/styles/github.min.css">
+</head>
+<body>
+<header class="topbar">
+  <h1>Algo<span>Cards</span></h1>
+  <span class="counter" id="counter">0 / 0</span>
+  <button id="shuffleBtn" class="mini-btn" title="Shuffle">🔀 Shuffle</button>
+</header>
+
+<nav class="decks" id="decks" aria-label="Decks"></nav>
+
+<main class="stage">
+  <div class="card-scene" id="scene">
+    <div class="flashcard" id="flashcard">
+      <div class="face front" id="front"></div>
+      <div class="face back" id="back"></div>
+    </div>
+  </div>
+  <p class="hint" id="hint">Tap the card to reveal the answer</p>
+</main>
+
+<footer class="controls">
+  <button id="prevBtn" class="ctrl" aria-label="Previous">‹ Prev</button>
+  <button id="reviewBtn" class="ctrl review" aria-label="Needs review">↻ Review</button>
+  <button id="knowBtn" class="ctrl know" aria-label="Knew it">✓ Knew it</button>
+  <button id="nextBtn" class="ctrl" aria-label="Next">Next ›</button>
+</footer>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/highlight.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/languages/python.min.js"></script>
+<script src="data.js"></script>
+<script src="app.js"></script>
+</body>
+</html>

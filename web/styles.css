@@ -1,0 +1,77 @@
+:root{
+  --bg:#f6f4ee; --bg2:#ffffff; --card-front:#ffffff; --card-back:#fffdf8;
+  --text:#1f2430; --muted:#5f6877; --line:#ddd8cc;
+  --accent:#4f8cff; --know:#1a7f37; --review:#b35900;
+  --radius:18px;
+}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent;-webkit-user-select:none;user-select:none}
+html,body{margin:0;height:100%}
+body{
+  background:var(--bg);
+  color:var(--text); font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;
+  display:flex; flex-direction:column; min-height:100vh; overflow-x:hidden;
+}
+.topbar{
+  display:flex; align-items:center; gap:12px; padding:14px 18px;
+  padding-top:calc(14px + env(safe-area-inset-top));
+}
+.topbar h1{font-size:19px; margin:0; flex:1; font-weight:800; letter-spacing:-.4px}
+.topbar h1 span{color:var(--accent)}
+.counter{font-size:13px; color:var(--muted); font-variant-numeric:tabular-nums; background:var(--bg2); padding:5px 11px; border-radius:20px}
+.mini-btn{
+  background:var(--bg2); color:var(--text); border:1px solid var(--line); border-radius:20px;
+  padding:6px 12px; font-size:13px; cursor:pointer; font-weight:600;
+}
+.mini-btn:active{background:var(--accent); border-color:var(--accent)}
+
+.decks{display:flex; gap:8px; overflow-x:auto; padding:4px 18px 12px; scrollbar-width:none}
+.decks::-webkit-scrollbar{display:none}
+.deck-chip{
+  flex:none; padding:8px 14px; border-radius:20px; border:1px solid var(--line);
+  background:var(--bg2); color:var(--muted); font-size:13px; font-weight:600; cursor:pointer;
+  white-space:nowrap; display:flex; align-items:center; gap:7px;
+}
+.deck-chip .dot{width:9px; height:9px; border-radius:50%}
+.deck-chip.active{color:#fff; border-color:transparent}
+
+.stage{flex:1; display:flex; flex-direction:column; align-items:center; justify-content:center; padding:8px 18px 4px}
+.card-scene{width:100%; max-width:460px; perspective:1600px}
+.flashcard{
+  position:relative; width:100%; min-height:60vh; cursor:pointer;
+  transform-style:preserve-3d; transition:transform .5s cubic-bezier(.2,.7,.2,1);
+}
+.flashcard.flipped{transform:rotateY(180deg)}
+.face{
+  position:absolute; inset:0; backface-visibility:hidden; -webkit-backface-visibility:hidden;
+  border-radius:var(--radius); border:1px solid var(--line); padding:22px;
+  display:flex; flex-direction:column; box-shadow:0 18px 50px rgba(60,50,30,.15); overflow:auto;
+}
+.face.front{background:var(--card-front); justify-content:center; text-align:center}
+.face.back{background:var(--card-back); transform:rotateY(180deg)}
+.deck-label{font-size:12px; font-weight:700; letter-spacing:.5px; text-transform:uppercase; margin-bottom:14px}
+.clue{font-size:22px; font-weight:600; line-height:1.35; letter-spacing:-.3px}
+.front .tap-note{position:absolute; bottom:16px; left:0; right:0; text-align:center; color:var(--muted); font-size:12px}
+
+.pattern{font-size:17px; font-weight:800; margin:0 0 4px; letter-spacing:-.2px}
+.big{font-size:12px; color:var(--know); font-variant-numeric:tabular-nums; margin-bottom:12px}
+.back pre{margin:0; border-radius:12px; overflow:auto; -webkit-user-select:text; user-select:text}
+.back code.hljs{padding:14px; font-size:12.5px; line-height:1.55; border-radius:12px; background:#f1efe8 !important}
+
+.hint{color:var(--muted); font-size:12.5px; margin:14px 0 4px; height:16px}
+
+.controls{
+  display:grid; grid-template-columns:1fr 1fr 1fr 1fr; gap:8px;
+  padding:12px 18px calc(16px + env(safe-area-inset-bottom));
+  max-width:520px; width:100%; margin:0 auto;
+}
+.ctrl{
+  padding:13px 8px; border-radius:12px; border:1px solid var(--line); background:var(--bg2);
+  color:var(--text); font-size:14px; font-weight:700; cursor:pointer;
+}
+.ctrl:active{transform:scale(.96)}
+.ctrl.know{color:var(--know); border-color:rgba(63,185,80,.35)}
+.ctrl.know:active{background:var(--know); color:#fff}
+.ctrl.review{color:var(--review); border-color:rgba(227,179,65,.35)}
+.ctrl.review:active{background:var(--review); color:#fff}
+
+@media (min-width:900px){ .flashcard{min-height:440px} }
